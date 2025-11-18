@@ -1,16 +1,9 @@
-# Dockerfile - genérico Node.js
-FROM node:18-alpine
+# Dockerfile para WAHA (usa a imagem oficial/custom)
+FROM devlikeapro/waha:latest
 
-WORKDIR /usr/src/app
-
-# copia package.json e instala dependências
-COPY package*.json ./
-RUN npm ci --production
-
-# copia o restante do código
-COPY . .
-
+# Se a imagem já contém start.sh e tudo pronto, apenas exponha a porta
 ENV PORT 3000
 EXPOSE 3000
 
-CMD ["npm","start"]
+# Entrypoint - se sua imagem usar start.sh
+CMD ["bash", "start.sh"]
